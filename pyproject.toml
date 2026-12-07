@@ -1,0 +1,30 @@
+[project]
+name = "qwenputer-mlx"
+version = "0.1.0"
+description = "GRPO + LoRA on Qwen3.5-0.8B with and without the Qwenputer CHIP-8 circuit layers, in MLX"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "John T. Halloran", email = "johnhalloran321@gmail.com" }]
+dependencies = [
+    "mlx>=0.31",
+    "mlx-lm>=0.31",
+    "numpy",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+# only for building the merged checkpoint with the upstream merge step
+merge = ["torch", "transformers", "safetensors"]
+test = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["qwenputer_mlx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs real model weights; skipped when absent"]

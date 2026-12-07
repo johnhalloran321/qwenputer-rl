@@ -1,0 +1,51 @@
+{
+ "arm": "chip8",
+ "model": null,
+ "out": "runs/chip8",
+ "steps": 100,
+ "group_size": 8,
+ "prompts_per_step": 8,
+ "lr": 1e-05,
+ "rank": 16,
+ "lora_scale": 4.0,
+ "temp": 1.0,
+ "max_new_tokens": 640,
+ "micro_batch": 2,
+ "rollout_chunk": 32,
+ "kl": 0.0,
+ "format_bonus": 0.0,
+ "no_grad_checkpoint": false,
+ "train_lengths": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "ops": [
+  "add",
+  "sub",
+  "mul"
+ ],
+ "seed": 0,
+ "save_every": 10,
+ "eval_n": 40,
+ "eval_lengths": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "eval_batch": 20,
+ "eval_max_tokens": 3000,
+ "skip_eval_before": false,
+ "system": null,
+ "resume": null
+}

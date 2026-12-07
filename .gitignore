@@ -1,0 +1,11 @@
+models/
+runs/
+third_party/
+dist/
+*.safetensors
+*.npz
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
