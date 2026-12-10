@@ -5,6 +5,8 @@ date: 2026-12-08
 author: John T. Halloran
 ---
 
+<p><img src="{{ '/assets/logo.png' | relative_url }}" alt="qwenputer-rl logo: a smiling retro computer under a synthwave sun" style="max-width:100%"></p>
+
 *John T. Halloran. This is an unofficial port and set of experiments built on [Qwenputer](https://github.com/divagr18/qwenputer) (MIT, Divyansh Agrawal). I am not affiliated with the Qwenputer author, and has not endorsed any of this. Everything here is one seed on one laptop; please read the caveats.*
 
 ## Background: Qwenputer
