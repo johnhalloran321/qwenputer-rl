@@ -1,0 +1,113 @@
+{
+ "name": "rl_v2_plain_curriculum",
+ "arm": "base",
+ "seeds": [
+  0,
+  1
+ ],
+ "out_dir": "runs/rl_v2_plain",
+ "init_adapter": null,
+ "system_variant": "standard",
+ "grpo": {
+  "steps": 300,
+  "group_size": 8,
+  "prompts_per_step": 8,
+  "lr": 1e-05,
+  "rank": 16,
+  "lora_scale": 4.0,
+  "temp": 1.0,
+  "kl_coef": 0.02,
+  "grad_clip": 1.0,
+  "max_new_tokens": 512,
+  "micro_batch": 8,
+  "rollout_chunk": 0,
+  "save_every": 20,
+  "std_floor": 0.1,
+  "min_adv_range": 0.05
+ },
+ "mixture": {
+  "preset": "curriculum",
+  "weights": {},
+  "ramps": {},
+  "digits": {}
+ },
+ "sampler": {
+  "adaptive": true,
+  "decay": 0.98,
+  "prior_strength": 4.0,
+  "prior_p": 0.5,
+  "signal_floor": 0.05,
+  "family_alpha": 1.0,
+  "family_eps": 0.05,
+  "min_share": {
+   "replay": 0.1,
+   "gcd_guard": 0.08
+  }
+ },
+ "reward": {
+  "has_tools": false,
+  "w_correct": 1.0,
+  "w_tool": 0.2,
+  "w_finish": 0.1,
+  "w_len": 0.2,
+  "p_stall": 0.3,
+  "p_no_tool": 0.5,
+  "p_extra": 0.1,
+  "max_extra": 0.3,
+  "no_tool_cap": 0.3,
+  "require_tool_min_digits": 3,
+  "tail_free_chars": 120,
+  "tail_max_chars": 600,
+  "repeat_line_min": 3,
+  "min_chip_tokens_per_call": 1,
+  "len_free_tokens": 200,
+  "len_max_tokens": 700
+ },
+ "guard": {
+  "eval_every": 40,
+  "lite_stride": 3,
+  "guard_suites": [
+   "guard_arith_v1",
+   "guard_heldout_v1",
+   "guard_gcd_call",
+   "guard_phrasing"
+  ],
+  "val_suites": [
+   "val_single",
+   "val_chain2"
+  ],
+  "external_suites": {},
+  "max_tokens": 768,
+  "abs_tol": 0.05,
+  "hard_abs": 0.15,
+  "alpha": 0.05,
+  "min_flips": 3,
+  "patience": 3,
+  "min_gain": 0.02
+ },
+ "eval": {
+  "suites": [
+   "guard_arith_v1",
+   "guard_heldout_v1",
+   "guard_gcd_call",
+   "guard_phrasing",
+   "val_single",
+   "val_chain2",
+   "watch_gcd_78",
+   "emerge_pairs",
+   "emerge_verbal",
+   "emerge_right",
+   "emerge_chain3",
+   "emerge_parallel",
+   "emerge_word",
+   "emerge_derived"
+  ],
+  "max_tokens": 768,
+  "batch_size": 20,
+  "prompt_control": false,
+  "min_gain": 0.15,
+  "alpha": 0.01,
+  "after_training": false,
+  "control_hint": "For expressions with several operations, call one tool per operation in the right order, using only whole numbers as arguments."
+ }
+}

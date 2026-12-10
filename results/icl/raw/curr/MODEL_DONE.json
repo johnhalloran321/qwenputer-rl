@@ -1,0 +1,1 @@
+{"model": "curr", "adapter": "sha1:e77ac9a9bc3242e232d3caed656a9d3443fd8b76", "split": "test", "max_new": 2500, "cells": ["F1_k0", "F2_k2", "F2_k4", "F2s_k4", "F3_k4", "F4_k4", "plain"], "peak_gb": 7.90315826}

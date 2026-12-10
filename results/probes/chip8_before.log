@@ -1,0 +1,23 @@
+[    48s] 20/240 acc so far 19/20
+[    92s] 40/240 acc so far 33/40
+[   120s] 60/240 acc so far 44/60
+[   187s] 80/240 acc so far 51/80
+[   238s] 100/240 acc so far 57/100
+[   282s] 120/240 acc so far 63/120
+[   338s] 140/240 acc so far 83/140
+[   388s] 160/240 acc so far 99/160
+[   422s] 180/240 acc so far 113/180
+[   545s] 200/240 acc so far 116/200
+[   662s] 220/240 acc so far 123/220
+[   732s] 240/240 acc so far 132/240
+chain/ext 29/30 tok 721 cap 0 notool 0 calc 0 {'correct': 29, 'bad_tool_args': 1}
+chain/in 29/30 tok 471 cap 0 notool 0 calc 0 {'correct': 29, 'bad_tool_args': 1}
+mixed2/ext 21/30 tok 409 cap 0 notool 0 calc 0 {'correct': 21, 'expression_in_tool_arg': 9}
+mixed2/in 15/30 tok 243 cap 0 notool 0 calc 0 {'bad_tool_args': 4, 'correct': 15, 'expression_in_tool_arg': 11}
+paren/ext 6/30 tok 924 cap 6 notool 0 calc 0 {'expression_in_tool_arg': 8, 'bad_tool_args': 10, 'nonterminating': 6, 'correct': 6}
+paren/in 8/30 tok 358 cap 1 notool 0 calc 0 {'correct': 8, 'expression_in_tool_arg': 12, 'bad_tool_args': 9, 'nonterminating': 1}
+word/ext 13/30 tok 905 cap 1 notool 0 calc 0 {'wrong_tool_or_order': 2, 'nonterminating': 1, 'bad_tool_args': 12, 'correct': 13, 'tool_response_wrong': 2}
+word/in 11/30 tok 508 cap 0 notool 1 calc 0 {'correct': 11, 'bad_tool_args': 13, 'wrong_tool_or_order': 5, 'tool_response_wrong': 1}
+ALL/ext 69/120 tok 740 cap 7 notool 0 calc 0 {'correct': 69, 'bad_tool_args': 23, 'expression_in_tool_arg': 17, 'nonterminating': 7, 'wrong_tool_or_order': 2, 'tool_response_wrong': 2}
+ALL/in 63/120 tok 395 cap 1 notool 1 calc 0 {'correct': 63, 'bad_tool_args': 27, 'expression_in_tool_arg': 23, 'nonterminating': 1, 'wrong_tool_or_order': 5, 'tool_response_wrong': 1}
+ALL/all 132/240 tok 567 cap 8 notool 1 calc 0 {'correct': 132, 'bad_tool_args': 50, 'expression_in_tool_arg': 40, 'nonterminating': 8, 'wrong_tool_or_order': 7, 'tool_response_wrong': 3}

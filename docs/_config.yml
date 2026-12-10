@@ -1,0 +1,9 @@
+title: qwenputer-rl
+description: Notes on RL experiments with Qwenputer, a Qwen3.5-0.8B model with a compiled CHIP-8 circuit, ported to MLX.
+author: John T. Halloran
+url: https://johnhalloran321.github.io
+baseurl: /qwenputer-rl
+theme: minima
+markdown: kramdown
+exclude:
+  - README.md

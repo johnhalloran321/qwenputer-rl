@@ -1,0 +1,114 @@
+{
+ "emerge_chain3": {
+  "comps": 47,
+  "families": {
+   "emerge_chain3": 48
+  },
+  "n": 48,
+  "sha256": "1805b04435040daa361452dcb5d70e28576358a96dbe3f82a14875a6b4eff009"
+ },
+ "emerge_derived": {
+  "comps": 2,
+  "families": {
+   "emerge_derived": 24
+  },
+  "n": 24,
+  "sha256": "f31fd3e136d3b9ed2a8551f1aab1e25fea918ac6f5d1cc55e3ec76314130bc56"
+ },
+ "emerge_pairs": {
+  "comps": 12,
+  "families": {
+   "emerge_pairs": 60
+  },
+  "n": 60,
+  "sha256": "49fc7d839b4b3ba998ae18c4073cc717d6281a1bcd39ee0dd676c969b648df08"
+ },
+ "emerge_parallel": {
+  "comps": 30,
+  "families": {
+   "emerge_parallel": 36
+  },
+  "n": 36,
+  "sha256": "5f86fdda03eef8737731fae22c3a9566f3147c04786407c59105633bf9dd1da5"
+ },
+ "emerge_right": {
+  "comps": 24,
+  "families": {
+   "emerge_right": 48
+  },
+  "n": 48,
+  "sha256": "4458e5d26385bc31e76885865b99d40d2973a786adb4ac6ffadeace80a6283ce"
+ },
+ "emerge_verbal": {
+  "comps": 24,
+  "families": {
+   "emerge_verbal": 48
+  },
+  "n": 48,
+  "sha256": "8482bf3ae06c1ae1026d0192d2278dd9b85c88cf23864c3a1d2bb73061bf8dc2"
+ },
+ "emerge_word": {
+  "comps": 8,
+  "families": {
+   "emerge_word": 48
+  },
+  "n": 48,
+  "sha256": "43e99dfd6992b1745e9a9dd6e779a77634c895e0d9da97af17563506a420c696"
+ },
+ "guard_arith_v1": {
+  "comps": 0,
+  "families": {
+   "guard_arith_v1": 60
+  },
+  "n": 60,
+  "sha256": "2b9d79d1c598c51d85936881624f4654d7cd813cd3fb089b055eaa1e4fa1217c"
+ },
+ "guard_gcd_call": {
+  "comps": 1,
+  "families": {
+   "gcd_guard": 36
+  },
+  "n": 36,
+  "sha256": "5ba1cbca05a76c5cff4de4e1bb78d14ff297bc9fc81fc617c2a36f4b2f1ffc9d"
+ },
+ "guard_heldout_v1": {
+  "comps": 0,
+  "families": {
+   "guard_heldout_v1": 280
+  },
+  "n": 280,
+  "sha256": "a80e3787819555aa7490a0cfb7dd131efa52063f1a6d51650af9a578411a59d5"
+ },
+ "guard_phrasing": {
+  "comps": 6,
+  "families": {
+   "phrasing_held": 60
+  },
+  "n": 60,
+  "sha256": "d3dbf185a7d25835e29a74a5990b5cb7ca0b5e9861d94af2ba74fb7ff518d5e1"
+ },
+ "val_chain2": {
+  "comps": 24,
+  "families": {
+   "chain2": 48
+  },
+  "n": 48,
+  "sha256": "aee60556ba57c4883e0dd67a4869e6af9f11c593b3723775ca33c67fbde7d58a"
+ },
+ "val_single": {
+  "comps": 3,
+  "families": {
+   "single_new": 60
+  },
+  "n": 60,
+  "sha256": "cb23b39472e0714463a5aa2d7ed9580d076c6949d81a52e76745a5490263bf5b"
+ },
+ "watch_gcd_78": {
+  "comps": 1,
+  "families": {
+   "gcd_call_stall": 20
+  },
+  "n": 20,
+  "sha256": "bd1f77aa288cc56d2de7c8c3703251db6385a14a277ce61f2b7b0b206df627ab"
+ }
+}

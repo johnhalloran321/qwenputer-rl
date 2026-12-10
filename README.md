@@ -2,6 +2,10 @@
 
 # qwenputer-mlx: GRPO on Qwen3.5-0.8B with and without CHIP-8 circuit layers (MLX)
 
+> **Unofficial port and experiments built on [Qwenputer](https://github.com/divagr18/qwenputer) (MIT, Divyansh Agrawal). Not affiliated with or endorsed by the Qwenputer author.**
+
+Blog post: [johnhalloran321.github.io/qwenputer-rl](https://johnhalloran321.github.io/qwenputer-rl/) (source in `docs/`).
+
 A small reinforcement-learning comparison, run on an Apple-silicon Mac with [MLX](https://github.com/ml-explore/mlx):
 
 - **Arm A (`base`)**: plain Qwen3.5-0.8B, LoRA-tuned with GRPO to do multi-digit add / sub / mul.
@@ -34,11 +38,31 @@ Copied from [`RESULTS.md`](RESULTS.md) (read its Setup and Caveats sections befo
 
 - **This is not a clean test of the compiler alone.** The arms differ in more than the compiler: prompts (neutral vs NUDGE + tool declarations), model size (752M vs 1692M counted params), max tokens, and the chip arm sees ~5.4k BIOS tokens of context. The `base_exact` run controls only for "be exact" wording; it gives arm A no tool.
 - **The compiler arm is NOT cheaper per correct answer after RL** (see Cost above).
-- **No gated-GDN student was built.** Nothing here distils the circuit into a plain model.
-- **The task only covers add / sub / mul, which the circuit does exactly.** Chip-arm gains are not arithmetic learning: the circuit already does the arithmetic; RL taught tool selection (sub) and robust copying of the result. Plain-arm gains are brevity plus calibrated direct answering, not new multiplication skill.
+- **The training task only covers add / sub / mul, which the circuit does exactly** (a separate zero-shot check on div / mod / gcd is in [Generalization check](#generalization-check-held-out-tools)). Chip-arm gains are not arithmetic learning: the circuit already does the arithmetic; RL taught tool selection (sub) and robust copying of the result. Plain-arm gains are brevity plus calibrated direct answering, not new multiplication skill.
 - One seed, one run per arm; n=40 per length (2.5-point granularity). Plain-arm "before" accuracy is depressed by truncation at 768 tokens. Chip tokens were never sampled at temperature (greedy where the argmax is a chip token). Exactness was only checked as run on MLX (bf16 weights, fp32 gated-delta state); MLX vs CUDA exactness was not compared. Batch-1 latency set is tiny (n=18).
 
 Full tables (per-length accuracy, FLOPs, training cost) are in [`RESULTS.md`](RESULTS.md); raw eval JSON incl. per-problem rows and train logs are in [`results/`](results/). The trained adapters and run directories are not in this repo.
+
+## Generalization check: held-out tools
+
+RL only ever saw add / sub / mul. I then evaluated the same four runs (greedy, seed 4321, digits 2-8, 98 div / 91 mod / 91 gcd = 280 problems each) on exact integer division, modulo and gcd, which were never trained on. Details, per-problem JSON and extra tables: [`results/heldout/`](results/heldout/README.md). Blog write-up: [johnhalloran321.github.io/qwenputer-rl](https://johnhalloran321.github.io/qwenputer-rl/).
+
+| run | div | mod | gcd | all |
+|---|---|---|---|---|
+| chip8 before RL | 98/98 | 52/91 | 81/91 | 231/280 (82.5%) |
+| chip8 after RL | 98/98 | 91/91 | 68/91 | 257/280 (91.8%) |
+| plain before RL (no tools) | 61/98 | 61/91 | 24/91 | 146/280 (52.1%) |
+| plain after RL (no tools) | 51/98 | 48/91 | 39/91 | 138/280 (49.3%) |
+
+<p align="center"><img src="assets/heldout.png" alt="chip8 accuracy on div, mod and gcd before and after RL" width="640"></p>
+
+- RL did not add div or gcd ability: the pre-RL chip8 model already called `div` (98/98) and `gcd` (91/91) correctly. The prompt declares all six tools.
+- It fixed `mod` tool selection: 52/91 -> 91/91. Every pre-RL mod failure was a wrong-tool call, mostly `div`; the phrasing "What is the remainder when a is divided by b?" went from 7/33 to 33/33.
+- It caused a gcd regression, 81/91 -> 68/91, confined to the phrasing "Compute gcd(a, b)." (27/29 -> 14/29): the tool returns the correct value, then the model writes `gcd(a, b) =` again and runs to the token cap.
+- 10 identical 7-8 digit gcd problems stall (call made, no tool response, run to the 3000-token cap) in both the before and after runs.
+- Plain Qwen (no tools) went 52.1% -> 49.3% on these ops. Control add/sub/mul evals in the same harness reproduce the earlier results exactly.
+
+Caveats: single seed and one adapter; about 30 problems per phrasing, so phrasing-level numbers are small-sample; the chip8 prompt already declares all six tools, so this is not a test of learning a tool never mentioned; the stalls might resolve with a budget above 3000 tokens (untested); the plain arm uses a different prompt and has no tools.
 
 ### Accuracy by digit length (greedy, 40 problems per length)
 
@@ -198,9 +222,10 @@ Per those modules' docstrings: a fused model is not bit-equivalent to base + unm
 ```
 qwenputer_mlx/   tasks, grpo, eval, arms, gdn_chunked, merged_mlx, run_arm, make_results, latency, paths, fuse, export_mlx
 tests/           fast unit tests + weight-dependent smoke tests (auto-skipped without weights)
-results/         eval JSON (per-problem rows), train logs, tables, a post-RL chip trace
+results/         eval JSON (per-problem rows), train logs, tables, a post-RL chip trace; results/heldout/ = div/mod/gcd check
 scripts/         run_all.sh, merge.sh, download.py, make_art.py (regenerates assets/)
-assets/          logo and results chart (SVG + PNG)
+assets/          logo, results chart, held-out chart (SVG + PNG)
+docs/            GitHub Pages blog (see docs/README.md)
 RESULTS.md       full results and caveats
 ```
 

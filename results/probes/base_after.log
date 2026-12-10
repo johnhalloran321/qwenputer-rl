@@ -1,0 +1,23 @@
+[    11s] 20/240 acc so far 4/20
+[    23s] 40/240 acc so far 9/40
+[    28s] 60/240 acc so far 12/60
+[    32s] 80/240 acc so far 16/80
+[    50s] 100/240 acc so far 20/100
+[    80s] 120/240 acc so far 23/120
+[    93s] 140/240 acc so far 23/140
+[   114s] 160/240 acc so far 23/160
+[   122s] 180/240 acc so far 23/180
+[   135s] 200/240 acc so far 23/200
+[   154s] 220/240 acc so far 23/220
+[   172s] 240/240 acc so far 23/240
+chain/ext 0/30 tok 224 cap 0 notool 30 calc 0 {'wrong_answer_no_tool': 30}
+chain/in 7/30 tok 184 cap 0 notool 30 calc 0 {'correct': 7, 'wrong_answer_no_tool': 23}
+mixed2/ext 0/30 tok 175 cap 1 notool 30 calc 0 {'wrong_answer_no_tool': 29, 'nonterminating': 1}
+mixed2/in 5/30 tok 91 cap 0 notool 30 calc 0 {'correct': 5, 'wrong_answer_no_tool': 25}
+paren/ext 0/30 tok 147 cap 0 notool 30 calc 0 {'wrong_answer_no_tool': 30}
+paren/in 6/30 tok 118 cap 1 notool 30 calc 0 {'correct': 6, 'wrong_answer_no_tool': 23, 'nonterminating': 1}
+word/ext 0/30 tok 196 cap 2 notool 30 calc 0 {'wrong_answer_no_tool': 28, 'nonterminating': 2}
+word/in 5/30 tok 212 cap 2 notool 30 calc 0 {'correct': 5, 'wrong_answer_no_tool': 23, 'nonterminating': 2}
+ALL/ext 0/120 tok 185 cap 3 notool 120 calc 0 {'wrong_answer_no_tool': 117, 'nonterminating': 3}
+ALL/in 23/120 tok 151 cap 3 notool 120 calc 0 {'correct': 23, 'wrong_answer_no_tool': 94, 'nonterminating': 3}
+ALL/all 23/240 tok 168 cap 6 notool 240 calc 0 {'correct': 23, 'wrong_answer_no_tool': 211, 'nonterminating': 6}

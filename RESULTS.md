@@ -81,10 +81,31 @@ Raw data: `results/` (eval JSON incl. per-problem rows, train logs, args; the ra
 
 (Batch-1 tok/s of the "after" runs is depressed because the LoRA adapter is applied unmerged at inference; merging would recover roughly the 'before' speed. The batch-1 latency set is tiny, n=18, and base-before is evaluated with a 512-token cap; treat as indicative.)
 
+## Held-out tools (div / mod / gcd), summary: held-out tools
+
+RL only ever saw add / sub / mul. I then evaluated the same four runs (greedy, seed 4321, digits 2-8, 98 div / 91 mod / 91 gcd = 280 problems each) on exact integer division, modulo and gcd, which were never trained on. Details, per-problem JSON and extra tables: [`results/heldout/`](results/heldout/README.md). Blog: [johnhalloran321.github.io/qwenputer-rl](https://johnhalloran321.github.io/qwenputer-rl/).
+
+| run | div | mod | gcd | all |
+|---|---|---|---|---|
+| chip8 before RL | 98/98 | 52/91 | 81/91 | 231/280 (82.5%) |
+| chip8 after RL | 98/98 | 91/91 | 68/91 | 257/280 (91.8%) |
+| plain before RL (no tools) | 61/98 | 61/91 | 24/91 | 146/280 (52.1%) |
+| plain after RL (no tools) | 51/98 | 48/91 | 39/91 | 138/280 (49.3%) |
+
+<p align="center"><img src="assets/heldout.png" alt="chip8 accuracy on div, mod and gcd before and after RL" width="640"></p>
+
+- RL did not add div or gcd ability: the pre-RL chip8 model already called `div` (98/98) and `gcd` (91/91) correctly. The prompt declares all six tools.
+- It fixed `mod` tool selection: 52/91 -> 91/91. Every pre-RL mod failure was a wrong-tool call, mostly `div`; the phrasing "What is the remainder when a is divided by b?" went from 7/33 to 33/33.
+- It caused a gcd regression, 81/91 -> 68/91, confined to the phrasing "Compute gcd(a, b)." (27/29 -> 14/29): the tool returns the correct value, then the model writes `gcd(a, b) =` again and runs to the token cap.
+- 10 identical 7-8 digit gcd problems stall (call made, no tool response, run to the 3000-token cap) in both the before and after runs.
+- Plain Qwen (no tools) went 52.1% -> 49.3% on these ops. Control add/sub/mul evals in the same harness reproduce the earlier results exactly.
+
+Caveats: single seed and one adapter; about 30 problems per phrasing, so phrasing-level numbers are small-sample; the chip8 prompt already declares all six tools, so this is not a test of learning a tool never mentioned; the stalls might resolve with a budget above 3000 tokens (untested); the plain arm uses a different prompt and has no tools.
+
 ## Interpretation (what is and is not supported)
 1. With the compiler the model is far better out of the box (88% vs 32%) and RL brings it to 100% in 100 steps incl. unseen lengths. Without it, RL lifts a 0.8B model to ~66-68% mostly by dropping CoT and answering add/sub directly; multiplication does not improve (15%/8%).
 2. The two arms differ in more than the compiler: prompts (neutral vs NUDGE+tools), model size (752M vs 1692M counted params), max tokens, and chip arm sees ~5.4k BIOS tokens of context. The `base_exact` run controls for the prompt "be exact" wording only; it does not give arm A any tool.
-3. Chip-arm gains here are not arithmetic learning: the circuit already does the arithmetic; RL taught tool selection (sub) and robust copying of the result. Plain-arm gains are brevity plus calibrated direct answering, not new multiplication skill.
+3. Chip-arm gains here are not arithmetic learning: the circuit already does the arithmetic; RL taught tool selection (sub) and robust copying of the result (a zero-shot check on div/mod/gcd is summarized below). Plain-arm gains are brevity plus calibrated direct answering, not new multiplication skill.
 4. The chip arm "exactness" is as run on MLX (bf16 weights, fp32 gated-delta state); batched rollout matched batch-1 greedy on 15/16 test problems (one divergence at ~146 tokens). MLX vs CUDA exactness was not compared.
 
 ## Training cost

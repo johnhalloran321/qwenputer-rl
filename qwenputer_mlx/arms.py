@@ -1,5 +1,6 @@
 """Arm definitions: everything that differs between arm A (plain Qwen3.5-0.8B) and arm B (merged CHIP-8)."""
 import contextlib
+import copy
 import os
 import sys
 
@@ -56,6 +57,14 @@ class BaseArm:
     def suffix_ids(self, tok, problem):
         return T.build_prompt_ids(tok, problem, self.system)
 
+    def hinted(self, hint):
+        """Shallow copy of this arm whose system prompt has `hint` appended (prompt-only control; same weights)."""
+        if not hint or not hint.strip():
+            raise ValueError("empty system hint")
+        a = copy.copy(self)
+        a.system = T.SYSTEM_PROMPTS.get(self.system, self.system) + " " + hint.strip()
+        return a
+
     def prefix_token_count(self):  # one-off cached tokens (not counted per problem)
         return 0
 
@@ -80,6 +89,9 @@ class ChipArm(BaseArm):
     name = "chip8"
     system = "nudge+tools"
     default_max_new = 1500
+    system_text = None   # None -> upstream NUDGE; set by hinted()
+    _static = None
+    _bios = None
 
     def __init__(self, path=None):
         from . import merged_mlx as MM
@@ -111,7 +123,8 @@ class ChipArm(BaseArm):
 
     def static(self, tok):
         if self._static is None:
-            self._static = self.MM.static_prompt_ids(tok)
+            self._static = (self.MM.static_prompt_ids(tok) if self.system_text is None
+                            else self.MM.static_prompt_ids(tok, system=self.system_text))
         return self._static
 
     def base_cache(self, model):
@@ -135,10 +148,23 @@ class ChipArm(BaseArm):
         return self.MM.copy_cache(cache)
 
     def suffix_ids(self, tok, problem):
-        ids = self.MM.build_prompt_ids(tok, problem["question"])
+        ids = (self.MM.build_prompt_ids(tok, problem["question"]) if self.system_text is None
+               else self.MM.build_prompt_ids(tok, problem["question"], system=self.system_text))
         st = self.static(tok)
         assert ids[:len(st)] == st
         return ids[len(st):]
+
+    def hinted(self, hint):
+        """Copy of this arm whose system prompt is NUDGE + ' ' + hint. Shares the (system-independent) BIOS prefix,
+        gets its own static-prompt cache, so the standard arm's cache is never polluted. Same weights."""
+        if not hint or not hint.strip():
+            raise ValueError("empty system hint")
+        self.bios()
+        a = copy.copy(self)
+        base = self.system_text if self.system_text is not None else self.MM._demo().NUDGE
+        a.system_text = base + " " + hint.strip()
+        a._static = None
+        return a
 
     def prefix_token_count(self):
         return len(self.bios())

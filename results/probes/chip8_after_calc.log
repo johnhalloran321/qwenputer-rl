@@ -1,0 +1,8 @@
+[   172s] 20/60 acc so far 6/20
+[   498s] 40/60 acc so far 6/40
+[   681s] 60/60 acc so far 6/60
+calc/ext 0/30 tok 2121 cap 25 notool 0 calc 0 {'nonterminating': 25, 'wrong_tool_or_order': 5}
+calc/in 6/30 tok 1817 cap 21 notool 0 calc 0 {'correct': 6, 'nonterminating': 21, 'expression_in_tool_arg': 1, 'wrong_tool_or_order': 2}
+ALL/ext 0/30 tok 2121 cap 25 notool 0 calc 0 {'nonterminating': 25, 'wrong_tool_or_order': 5}
+ALL/in 6/30 tok 1817 cap 21 notool 0 calc 0 {'correct': 6, 'nonterminating': 21, 'expression_in_tool_arg': 1, 'wrong_tool_or_order': 2}
+ALL/all 6/60 tok 1969 cap 46 notool 0 calc 0 {'correct': 6, 'nonterminating': 46, 'expression_in_tool_arg': 1, 'wrong_tool_or_order': 7}
