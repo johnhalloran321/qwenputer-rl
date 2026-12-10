@@ -5,7 +5,7 @@ date: 2026-12-08
 author: John T. Halloran
 ---
 
-*John T. Halloran. This is an unofficial port and set of experiments built on [Qwenputer](https://github.com/divagr18/qwenputer) (MIT, Divyansh Agrawal). I am not affiliated with the Qwenputer author, and he has not endorsed any of this. Everything here is one seed on one laptop; please read the caveats.*
+*John T. Halloran. This is an unofficial port and set of experiments built on [Qwenputer](https://github.com/divagr18/qwenputer) (MIT, Divyansh Agrawal). I am not affiliated with the Qwenputer author, and has not endorsed any of this. Everything here is one seed on one laptop; please read the caveats.*
 
 ## Background: Qwenputer
 
@@ -86,4 +86,4 @@ Net: the held-out accuracy rose from 82.5% to 91.8%, but that is a tool-selectio
 
 ## What's next
 
-I am planning RL changes that amend regressions like the gcd one, and tests for emergent behavior such as problems that mix operations. Code, raw per-problem results and the tables are in the [repository](https://github.com/johnhalloran321/qwenputer-rl); credit for the circuit and the idea goes to Divyansh Agrawal's [Qwenputer](https://github.com/divagr18/qwenputer).
+I tried a second training recipe to amend regressions like the gcd one and to keep operations composable; see [the follow-up post]({{ '/2026/12/10/curriculum-recipe.html' | relative_url }}). Code, raw per-problem results and the tables are in the [repository](https://github.com/johnhalloran321/qwenputer-rl); credit for the circuit and the idea goes to Divyansh Agrawal's [Qwenputer](https://github.com/divagr18/qwenputer).

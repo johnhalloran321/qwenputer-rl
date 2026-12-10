@@ -1,6 +1,11 @@
-## A second training recipe: curriculum GRPO
+---
+layout: post
+title: "A curriculum recipe for RL on Qwenputer"
+date: 2026-12-10
+author: John T. Halloran
+---
 
-*Draft section for the blog post. Numbers are computed from the per-item JSON in `results/rl_v2/`, `results/icl/` and `results/probes/`.*
+*Follow-up to [the first post]({{ '/2026/12/08/qwenputer-rl.html' | relative_url }}). Same caveats: unofficial port built on [Qwenputer](https://github.com/divagr18/qwenputer) (MIT, Divyansh Agrawal), one laptop, one seed per recipe. Code, per-problem results and tables are in the [repository](https://github.com/johnhalloran321/qwenputer-rl).*
 
 The first run (v1) trained on single add/sub/mul problems with a binary reward. It reached 100% on the original 440-problem set, but a follow-up probe showed it had become worse at putting operations together: on 240 mixed problems (chains, parentheses, word stories) the chip8 model went from 132 correct (55%) before RL to 40 (17%) after. So I tried a second recipe on the same model and compared the two.
 
